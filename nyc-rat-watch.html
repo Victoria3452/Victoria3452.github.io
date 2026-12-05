@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>NYC Rat Wach</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Quicksand:wght@500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #EEF4EC;
+      background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      margin: 0;
+      padding: 60px 40px 100px;
+      color: #355944;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 3em;
+      color: #3F6B4A;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-family: 'Quicksand', sans-serif;
+      color: #3F6B4A;
+      margin-top: 60px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      line-height: 1.9;
+      font-size: 1.08em;
+    }
+
+    a {
+      color: #3F6B4A;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 40px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .video-placeholder,
+    .image-placeholder {
+      background: rgba(255,255,255,0.5);
+      border: 2px dashed #9DB39C;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin: 25px 0;
+      color: #6F9478;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* .image-row {
+      display: flex;
+      gap: 20px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .image-row img,
+    .image-row video{
+      flex: 1;
+      min-width: 220px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    } */
+    
+    .image-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    
+    .image-row img,
+    .image-row video {
+      width: 500px;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .center-image {
+      text-align: center;
+      margin: 25px 0;
+    }
+    
+    .center-image img {
+      max-width: 350px;
+    }
+
+    blockquote {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.3em;
+      color: #3F6B4A;
+      border-left: 4px solid #9B8FB5;
+      padding-left: 20px;
+      margin: 30px 0;
+    }
+
+    ul {
+      line-height: 2;
+    }
+
+    .repo-link {
+      background: rgba(255,255,255,0.5);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="content">
+
+  <a href="index.html" class = "back-link">← Back to Portfolio</a>
+
+  <h1>NYC Rat Watch</h1>
+
+  <p>
+    A tangible notification system that displays NYC rat sightings using data 
+    from the NYC 311 API. An ESP32 connects to WiFi to retrieve sighting data and 
+    displays citywide counts, borough comparisons, and nearby reports on its built-in 
+    screen. A servo-driven indicator translates the data into physical movement, housed 
+    in a custom 3D-printed enclosure. The enclosure and servo horn are inspired by the 
+    NYC Subway and Pizza Rat meme.
+  </p>
+
+  <h2>Video</h2>
+
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube.com/embed/BRPpiOziKe4?autoplay=1&mute=1&playsinline=1"
+      title="NYC Rat Watch Demo"
+      frameborder="0"
+      allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="image-row">
+    <img src="chasing_fireflies/homescreen.gif"
+         alt="Game home screen">
+  
+    <img src="chasing_fireflies/gameplay.gif"
+         alt="Firefly catching gameplay">
+  
+    <img src="chasing_fireflies/release_and_score.gif"
+         alt="Firefly release animation and final score">
+  </div>
+
+  <h2>Inspiration & Design Decisions</h2>
+
+  <p>
+    This project was inspired by the NYC Pizza Rat meme along with other 
+    pizza rat illustrations I have seen over time. I wanted to display 
+    NYC-centered data and this seemed like a fun avenue to explore.
+  </p>
+
+  <div class="center-image">
+    <img src="chasing_fireflies/MHE_fireflies.png">
+  </div>
+
+  <p>
+    I designed the servo horn to be a rat holding a slice of pizza and the enclosure itself to be reminiscent of the NYC Subway.
+  </p>
+
+  <div class="center-image">
+    <img src ="chasing_fireflies/firefly_shape.jpg">
+  </div>
+
+  <p>
+    At the same time, I decided what each screen would display, focused on what the
+    servo horn would point to. I settled on and overall sightings page, borough comparisons, and nearby sightings. 
+    I wanted each button on the ttgo to have a consistent purpose so the R button navigates between screens and the 
+    L button navigates within the same screen.
+  </p>
+
+  <!-- <div class="center-image">
+    <img src ="chasing_fireflies/game_flow_sketch.jpeg">
+  </div>
+
+  <p>I had originally planned to create a scrapbook page where players could get factual information about the fireflies, 
+    but the gameplay mechanic I decided on which rewarded more points for rare fireflies made the game diverge from reality 
+    and adding the informational cards made less sense at that point.
+  </p>
+
+  <p>
+    I wanted the jar to look like a translucent, classic mason jar with its lid
+    facing upward. I also experimented with how the lid would respond to the
+    player's actions. I had originally planned to open the lid with a button
+    press, but decided to have it swing open automatically when a firefly comes
+    within range of the jar and close when the player presses the catch button.
+    This made the catching interaction feel more responsive to the firefly's
+    movement.
+  </p> -->
+
+  <!-- <div class="image-row">
+    <img src ="chasing_fireflies/jar_sideways.png">
+
+    <img src="chasing_fireflies/jar_upright.png">
+
+     <img src="chasing_fireflies/gameplay.gif">
+  </div>
+  
+  <p>
+    For the release animation, I wanted to maintain a visual connection between
+    the catching and releasing mechanics. Instead of having the caught fireflies
+    disappear and reappear, I introduced small glowing dots that move around
+    inside the jar. During the release animation, these glows turn back into
+    fireflies one at a time and fly away.
+  </p>
+
+  <div class="image-row">
+    <img src ="chasing_fireflies/release_old.gif">
+
+    <img src="chasing_fireflies/release_off_center.gif">
+
+    <img src="chasing_fireflies/release_animation.gif">
+  </div>
+
+  <p>
+    I also wanted the menus to work entirely with the physical controller.
+    I added a visual highlight to the selected option so players could toggle
+    between them using the joystick and select one with the button press.
+  </p>
+
+  <div class="center-image">
+    <img src="chasing_fireflies/highlight_for_toggle.png">
+  </div> -->
+
+  <h2>Technical Implementation</h2>
+  
+  <p>
+    I started by modifying a sample script to display basic information from the 
+    NYC 311 API and then fleshed out the display information with the ChatGPT Free Tier (GPT-5.6 Luna).
+  </p>
+
+  <h3>Example Prompts</h3>
+
+  <p>
+    I used ChatGPT iteratively throughout development, providing specific
+    instructions and visual information to refine the appearance and behavior of
+    individual elements. Some examples include:
+  </p>
+  
+  <p><strong>Visual design:</strong></p>
+  
+  <blockquote>
+    I want the display to feel like NYC subway signage. How can I organize the typography, 
+    colors, and information hierarchy to make the data easy to read?
+  </blockquote>
+
+ <div class="image-row">
+    <img src ="chasing_fireflies/firefly_opening_screen_particles.png">
+
+    <img src="chasing_fireflies/firefly_opening_screen_circles.png">
+
+    <!-- <img src="chasing_fireflies/firefly_opening.png"> -->
+  </div>
+  
+  <p><strong>Exploring API Capabilities:</strong></p>
+  
+  <blockquote>
+    Is there a way to see if there are rats within a certain radius from you? Just want to see if it can be personalized.
+  </blockquote>
+  
+  <p><strong>Considering Whether to Cache Responses:</strong></p>
+  
+  <blockquote>
+    i don't think the totals will really be changing all that often, 
+    so caching makes sense, i can make a workaround later to retrieve fresh data
+  </blockquote>
+  
+  <h3>Caching</h3>
+
+  <p>One of the challenges in implementing the NYC 311 API was getting the data retrieval 
+    process to work reliably. Initially, the ESP32 made a new HTTP request every time the user pressed 
+    the left button to switch between the three timeframes: the last 24 hours, 7 days, and 30 days.
+    During testing, I encountered frequent errors. Some requests returned a Service unavailable response instead of the 
+    expected JSON data, while others failed with HTTP client errors such as -1 and -11. These problems made the interface inconsistent.
+    I realized that repeatedly requesting data was unnecessary. Now, instead of making API requests on every button press,
+    the ESP32 now retrieves all three totals once at startup and stores them locally.</p>
+
+  <div class="image-row">
+    <img src ="nyc-rat-watch/cachedTotalsBefore.png">
+
+    <img src="nyc-rat-watch/cachedTotalsAfter.png">
+  </div>
+
+  <p>Each position in the array corresponds to one timeframe. The startup function loops through the three timeframes and retrieves each total:</p>
+
+    <div class="center-image">
+      <img src="nyc-rat-watch/fetch-sightings.png">
+    </div> -->
+      
+<p>I also modified fetchSightingsCount() to accept a timeframe as an argument, allowing the 
+      same function to retrieve each of the three date ranges and store the result in the 
+      appropriate position in the array.
+The biggest improvement was in how the interface responds to button presses. Previously, 
+      switching timeframes triggered another API request. Now, it simply retrieves the 
+      corresponding value from the cache:
+timeframeIndex = (timeframeIndex + 1) % 3;
+totalSightings = cachedTotals[timeframeIndex];
+displayScreen();
+This removed the network request from the button interaction entirely.
+After implementing this change, I tested the device again and saw a much more consistent result. The startup log showed successful responses for all three timeframes:
+Fetching LAST 24 HOURS
+RAW API RESPONSE:
+[{"total":"0"}]
+Cached LAST 24 HOURS: 0
+
+Fetching LAST 7 DAYS
+RAW API RESPONSE:
+[{"total":"298"}]
+Cached LAST 7 DAYS: 298
+
+Fetching LAST 30 DAYS
+RAW API RESPONSE:
+[{"total":"1517"}]
+Cached LAST 30 DAYS: 1517
+Unlike my earlier tests, all three requests completed successfully, and the values were stored correctly. 
+      I could then switch between the timeframes without generating additional API requests or encountering 
+      the errors that had previously interrupted navigation.
+The result was a much more reliable interaction: the API is responsible for providing the data at startup, 
+      while the ESP32 handles the subsequent display updates locally. This doesn't eliminate the possibility 
+      of the NYC API being unavailable, but it prevents temporary API failures from repeatedly interrupting normal use once the data has been retrieved successfully.
+</p>
+
+
+  <div class="image-row">
+    <img src ="nyc-rat-watch/cycleTimeframes.png">
+
+    <img src="nyc-rat-watch/cycleCachedTimeframes.png">
+  </div>
+  
+  <h2>Try It Yourself</h2>
+  
+  <p>
+    <a href="https://github.com/Victoria3452/nyc-rat-watch" target="_blank">
+      View the GitHub Repository
+    </a>
+  </p>
+  
