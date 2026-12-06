@@ -308,19 +308,7 @@ The code makes three main types of GET requests:
     <img src="nyc-rat-watch/cycleCachedTimeframes.png">
   </div>
 
-  <p>After implementing this change, I tested the device again. The startup log showed successful responses for all three timeframes:</p>
-
-  <p>Fetching LAST 24 HOURS
-RAW API RESPONSE: [{"total":"0"}]
-Cached LAST 24 HOURS: 0
-
-Fetching LAST 7 DAYS
-RAW API RESPONSE: [{"total":"298"}]
-Cached LAST 7 DAYS: 298
-
-Fetching LAST 30 DAYS
-RAW API RESPONSE: [{"total":"1517"}]
-Cached LAST 30 DAYS: 1517</p>
+  <p>After implementing this change, I tested the device again. The startup log showed successful responses for all three timeframes.</p>
 
   <p>All three requests completed successfully, and the values were 
     stored correctly. I could then switch between timeframes without 
