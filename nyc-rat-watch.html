@@ -261,7 +261,7 @@
     During testing, I encountered frequent errors. Some requests returned a Service unavailable response instead of the 
     expected JSON data, while others failed with HTTP client errors such as -1 and -11. These problems made the interface inconsistent.
     I realized that repeatedly requesting data was unnecessary. Now, instead of making API requests on every button press,
-    the ESP32 now retrieves all three totals once at startup and stores them locally.</p>
+    the ESP32 retrieves all three totals once at startup and stores them locally.</p>
 
   <div class="image-row">
     <img src ="nyc-rat-watch/cachedTotalsBefore.png">
