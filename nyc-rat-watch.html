@@ -252,6 +252,24 @@
     I don't think the totals will really be changing all that often, 
     so caching makes sense, I can make a workaround later to retrieve fresh data
   </blockquote>
+
+  <h3>Overview</h3>
+
+  <p>The ESP32 connects to Wi-Fi and retrieves rat sighting data from the NYC 311 Open Data API using HTTP GET requests. Each GET request asks the API for specific information by building a URL with query parameters that determine which records to retrieve and how to organize them.</p>
+
+  <p>
+The code makes three main types of GET requests:
+- Citywide counts: Requests the total number of rat sightings over the last 24 hours, 7 days, and 30 days using COUNT(*).
+- Borough comparison: Requests sightings from the last 7 days, groups them by borough, and sorts the results by count.
+- Nearby sightings: Requests the five most recent rat sightings within a 0.3-mile radius of 116th Street Station.</p>
+
+  <p>When the API successfully responds, the ESP32 receives the data in JSON format and parses it into values the program can use.</p>
+
+  <p>The citywide overview displays total sightings across the three timeframes and compares the current seven-day count against historical data to determine a low, medium, or high activity level. The borough comparison displays the sighting counts by borough, while the nearby sightings screen displays individual reports with their dates, addresses, and boroughs.</p>
+
+  <p>Two physical buttons control navigation. The right button switches between screens, while the left button cycles through the available timeframes, boroughs, or individual sightings. A servo motor moves an external indicator to represent the selected data, such as citywide activity level, borough sighting count, or a report's position on a timeline.</p>
+
+  <p>The code also uses caching to store retrieved data in memory, avoiding unnecessary repeat API requests when navigating between screens. If a request fails, the program periodically retries unavailable data. The display uses custom typography with a built-in font fallback if custom fonts cannot be loaded.</p>
   
   <h3>Caching</h3>
 
