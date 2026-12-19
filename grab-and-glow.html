@@ -327,42 +327,42 @@
 
  
   
-<h3>Synchronizing Fireflies Between Displays</h3>
-
-<p>One of the challenges in implementing Grab and Glow was synchronizing fireflies between the ESP32 display inside the physical jar and the digital swarm in Processing. Since the two sketches run independently, they each manage their own firefly objects and animations. I wanted to create the illusion that a firefly could travel between the two environments while maintaining its visual identity.</p>
-
-<p>To accomplish this, I used serial communication over USB to send commands and RGB color values between the two sketches. When a user catches a firefly, Processing selects one from the digital swarm and saves its color before starting its leaving animation. The <code>startOneLeaving()</code> function handles this process by storing the firefly's color in <code>pendingCatchColor</code>, changing its transition state to <code>LEAVING</code>, and setting <code>catchRequestPending</code> to true:</p>
-
-<div class="image-row">
-  <img src="grab-and-glow/startOneLeaving.png">
-</div>
-
-<p>The firefly then moves beyond the right edge of the Processing window over a period of 1.8 seconds. Once the transition is complete, the main <code>draw()</code> loop removes it from the digital swarm and sends its color information to the ESP32. The message follows the format <code>CATCH,r,g,b</code>, where the three numbers represent the red, green, and blue values of the firefly:</p>
-
-<div class="image-row">
-  <img src="grab-and-glow/sendCatchCommand.png">
-</div>
-
-<p>On the ESP32, the incoming serial message is interpreted as a command to create a new firefly using the received RGB values. The ESP32 then animates the firefly entering the small display, making it appear as though it has traveled from the computer screen into the jar.</p>
-
-<p>The reverse process happens when the user releases the captured fireflies. The ESP32 animates each firefly leaving its display and sends a <code>RETURN,r,g,b</code> message to Processing. Processing listens for this message in its <code>serialEvent()</code> function, extracts the RGB values, and passes them to <code>addReturningFirefly()</code>:</p>
-
-<div class="image-row">
-  <img src="grab-and-glow/receiveReturnCommand.png">
-</div>
-
-<p>The <code>addReturningFirefly()</code> function creates a new firefly object, assigns it the color received from the ESP32, and starts its entering animation:</p>
-
-<div class="image-row">
-  <img src="grab-and-glow/addReturningFirefly.png">
-</div>
-
-<p>The <code>startEntering()</code> function positions the new firefly outside the right edge of the Processing window and moves it toward a destination within the digital swarm. This mirrors the leaving animation used when a firefly is caught.</p>
-
-<p>During a full release, the ESP32 staggers the outgoing animations so that captured fireflies return to Processing one at a time rather than all at once. This helps make the transition between the two environments feel more natural.</p>
-
-<p>Transmitting RGB values was especially important because the two sketches generate and manage their fireflies independently. Without transferring the color information, the receiving sketch would generate a new firefly with a randomly assigned color. By sending the RGB values along with each command, the two displays preserve each firefly's color as it moves between environments. Although the receiving sketch creates a new firefly object rather than transferring the original object itself, the matching color helps maintain the impression that the same firefly is traveling between the physical jar and the digital swarm.</p>
-
+  <h3>Synchronizing Fireflies Between Displays</h3>
+  
+  <p>One of the challenges in implementing Grab and Glow was synchronizing fireflies between the ESP32 display inside the physical jar and the digital swarm in Processing. Since the two sketches run independently, they each manage their own firefly objects and animations. I wanted to create the illusion that a firefly could travel between the two environments while maintaining its visual identity.</p>
+  
+  <p>To accomplish this, I used serial communication over USB to send commands and RGB color values between the two sketches. When a user catches a firefly, Processing selects one from the digital swarm and saves its color before starting its leaving animation. The <code>startOneLeaving()</code> function handles this process by storing the firefly's color in <code>pendingCatchColor</code>, changing its transition state to <code>LEAVING</code>, and setting <code>catchRequestPending</code> to true:</p>
+  
+  <div class="image-row">
+    <img src="grab-and-glow/startOneLeaving.png">
+  </div>
+  
+  <p>The firefly then moves beyond the right edge of the Processing window over a period of 1.8 seconds. Once the transition is complete, the main <code>draw()</code> loop removes it from the digital swarm and sends its color information to the ESP32. The message follows the format <code>CATCH,r,g,b</code>, where the three numbers represent the red, green, and blue values of the firefly:</p>
+  
+  <div class="image-row">
+    <img src="grab-and-glow/sendCatchCommand.png">
+  </div>
+  
+  <p>On the ESP32, the incoming serial message is interpreted as a command to create a new firefly using the received RGB values. The ESP32 then animates the firefly entering the small display, making it appear as though it has traveled from the computer screen into the jar.</p>
+  
+  <p>The reverse process happens when the user releases the captured fireflies. The ESP32 animates each firefly leaving its display and sends a <code>RETURN,r,g,b</code> message to Processing. Processing listens for this message in its <code>serialEvent()</code> function, extracts the RGB values, and passes them to <code>addReturningFirefly()</code>:</p>
+  
+  <div class="image-row">
+    <img src="grab-and-glow/receiveReturnCommand.png">
+  </div>
+  
+  <p>The <code>addReturningFirefly()</code> function creates a new firefly object, assigns it the color received from the ESP32, and starts its entering animation:</p>
+  
+  <div class="image-row">
+    <img src="grab-and-glow/addReturningFirefly.png">
+  </div>
+  
+  <p>The <code>startEntering()</code> function positions the new firefly outside the right edge of the Processing window and moves it toward a destination within the digital swarm. This mirrors the leaving animation used when a firefly is caught.</p>
+  
+  <p>During a full release, the ESP32 staggers the outgoing animations so that captured fireflies return to Processing one at a time rather than all at once. This helps make the transition between the two environments feel more natural.</p>
+  
+  <p>Transmitting RGB values was especially important because the two sketches generate and manage their fireflies independently. Without transferring the color information, the receiving sketch would generate a new firefly with a randomly assigned color. By sending the RGB values along with each command, the two displays preserve each firefly's color as it moves between environments. Although the receiving sketch creates a new firefly object rather than transferring the original object itself, the matching color helps maintain the impression that the same firefly is traveling between the physical jar and the digital swarm.</p>
+  
 
   <h3>3D Modeling Process</h3>
 
