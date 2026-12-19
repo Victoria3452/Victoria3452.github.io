@@ -341,13 +341,13 @@
   
   <p>To accomplish this, I used serial communication over USB to send commands and RGB color values between the two sketches. When a user catches a firefly, Processing selects one from the digital swarm and saves its color before starting its leaving animation. The <code>startOneLeaving()</code> function handles this process by storing the firefly's color in <code>pendingCatchColor</code>, changing its transition state to <code>LEAVING</code>, and setting <code>catchRequestPending</code> to true:</p>
   
-  <div class="image-row">
+  <div class="center-image">
     <img src="grab-and-glow/glow-code2.png">
   </div>
   
   <p>The firefly then moves beyond the right edge of the Processing window over a period of 1.8 seconds. Once the transition is complete, the main <code>draw()</code> loop removes it from the digital swarm and sends its color information to the ESP32. The message follows the format <code>CATCH,r,g,b</code>, where the three numbers represent the red, green, and blue values of the firefly:</p>
   
-  <div class="image-row">
+  <div class="center-image">
     <img src="grab-and-glow/glow-code3.png">
   </div>
   
@@ -355,13 +355,13 @@
   
   <p>The reverse process happens when the user releases the captured fireflies. The ESP32 animates each firefly leaving its display and sends a <code>RETURN,r,g,b</code> message to Processing. Processing listens for this message in its <code>serialEvent()</code> function, extracts the RGB values, and passes them to <code>addReturningFirefly()</code>:</p>
   
-  <div class="image-row">
+  <div class="center-image">
     <img src="grab-and-glow/glow-code-4.png">
   </div>
   
   <p>The <code>addReturningFirefly()</code> function creates a new firefly object, assigns it the color received from the ESP32, and starts its entering animation:</p>
   
-  <div class="image-row">
+  <div class="center-image">
     <img src="grab-and-glow/glow-code5.png">
   </div>
   
