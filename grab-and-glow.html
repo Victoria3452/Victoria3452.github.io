@@ -369,7 +369,7 @@
   
   <p>During a full release, the ESP32 staggers the outgoing animations so that captured fireflies return to Processing one at a time rather than all at once. This helps make the transition between the two environments feel more natural.</p>
   
-  <p>Transmitting RGB values was important because the two sketches generate and manage their fireflies independently. Without transferring the color information, the receiving sketch would generate a new firefly with a randomly assigned color. By sending the RGB values along with each command, the two displays preserve each firefly's color as it moves between environments. Although the receiving sketch creates a new firefly object rather than transferring the original object itself, the matching color helps maintain the impression that the same firefly is traveling between the physical jar and the digital swarm.</p>
+  <p>Transmitting RGB values was important because the two sketches generate and manage their fireflies independently. Without transferring the color information, the receiving sketch would generate a new firefly with a randomly assigned color. By sending the RGB values along with each command, the two displays preserve each firefly's color as it moves between environments. The matching color helps maintain the impression that the same firefly is traveling between the physical jar and the digital swarm.</p>
   
 
   <h3>3D Modeling Process</h3>
