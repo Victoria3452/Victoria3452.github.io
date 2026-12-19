@@ -326,53 +326,43 @@
   <p>Both sketches include additional visual effects, including pulsing glows, animated wings, occasional flashes, and sparkle particles. Processing also includes a timed special animation in which the swarm gathers, swirls, and scatters.</p>
 
  
-  <h3>Caching</h3>
+  
+<h3>Synchronizing Fireflies Between Displays</h3>
 
-  <p>One of the challenges in implementing the NYC 311 API was making data 
-    retrieval reliable. Initially, the ESP32 made a new HTTP request every 
-    time the user pressed the left button to switch between the three timeframes: 
-    the last 24 hours, 7 days, and 30 days. During testing, I encountered frequent 
-    errors. Some requests returned a Service unavailable response instead of the expected 
-    JSON data, while others failed with HTTP client errors such as -1 and -11. These failures 
-    made the interface inconsistent, so I decided to reduce the number of API requests by 
-    implementing caching.</p>
+<p>One of the challenges in implementing Grab and Glow was synchronizing fireflies between the ESP32 display inside the physical jar and the digital swarm in Processing. Since the two sketches run independently, they each manage their own firefly objects and animations. I wanted to create the illusion that a firefly could travel between the two environments while maintaining its visual identity.</p>
 
-  <div class="image-row">
-    <img src ="nyc-rat-watch/cachedTotalsBefore.png">
+<p>To accomplish this, I used serial communication over USB to send commands and RGB color values between the two sketches. When a user catches a firefly, Processing selects one from the digital swarm and saves its color before starting its leaving animation. The <code>startOneLeaving()</code> function handles this process by storing the firefly's color in <code>pendingCatchColor</code>, changing its transition state to <code>LEAVING</code>, and setting <code>catchRequestPending</code> to true:</p>
 
-    <img src="nyc-rat-watch/cachedTotalsAfter.png">
-  </div>
+<div class="image-row">
+  <img src="grab-and-glow/startOneLeaving.png">
+</div>
 
-  <p>Instead of requesting data with every button press, the ESP32 now retrieves 
-    all three totals at startup and stores them locally in an array. Each position corresponds 
-    to one timeframe. The startup function loops through the three timeframes and retrieves each total:</p>
+<p>The firefly then moves beyond the right edge of the Processing window over a period of 1.8 seconds. Once the transition is complete, the main <code>draw()</code> loop removes it from the digital swarm and sends its color information to the ESP32. The message follows the format <code>CATCH,r,g,b</code>, where the three numbers represent the red, green, and blue values of the firefly:</p>
 
-    <div class="image-row">
-      <img src="nyc-rat-watch/fetch_sightings.png">
-    </div>
-      
-<p>I also modified fetchSightingsCount() to accept a timeframe as an argument, 
-  allowing the same function to retrieve each date range and store the result 
-  in the appropriate position in the array. Switching timeframes no 
-  longer requires an API request. Instead, the ESP32 retrieves the corresponding 
-  value from the cache:</p>
+<div class="image-row">
+  <img src="grab-and-glow/sendCatchCommand.png">
+</div>
 
-  <div class="image-row">
-    <img src ="nyc-rat-watch/cycleTimeframes.png">
+<p>On the ESP32, the incoming serial message is interpreted as a command to create a new firefly using the received RGB values. The ESP32 then animates the firefly entering the small display, making it appear as though it has traveled from the computer screen into the jar.</p>
 
-    <img src="nyc-rat-watch/cycleCachedTimeframes.png">
-  </div>
+<p>The reverse process happens when the user releases the captured fireflies. The ESP32 animates each firefly leaving its display and sends a <code>RETURN,r,g,b</code> message to Processing. Processing listens for this message in its <code>serialEvent()</code> function, extracts the RGB values, and passes them to <code>addReturningFirefly()</code>:</p>
 
-  <p>After implementing this change, I tested the device again. The startup log showed successful responses for all three timeframes.</p>
+<div class="image-row">
+  <img src="grab-and-glow/receiveReturnCommand.png">
+</div>
 
-  <p>All three requests completed successfully, and the values were 
-    stored correctly. I could then switch between timeframes without 
-    generating additional API requests. This made navigation much more 
-    consistent by separating data retrieval from display updates: the API 
-    provides the data at startup, while the ESP32 handles subsequent interactions 
-    locally. Although caching does not eliminate the possibility of the NYC API being 
-    unavailable, it prevents temporary API failures from repeatedly interrupting normal 
-    use once the data has been retrieved successfully.</p>
+<p>The <code>addReturningFirefly()</code> function creates a new firefly object, assigns it the color received from the ESP32, and starts its entering animation:</p>
+
+<div class="image-row">
+  <img src="grab-and-glow/addReturningFirefly.png">
+</div>
+
+<p>The <code>startEntering()</code> function positions the new firefly outside the right edge of the Processing window and moves it toward a destination within the digital swarm. This mirrors the leaving animation used when a firefly is caught.</p>
+
+<p>During a full release, the ESP32 staggers the outgoing animations so that captured fireflies return to Processing one at a time rather than all at once. This helps make the transition between the two environments feel more natural.</p>
+
+<p>Transmitting RGB values was especially important because the two sketches generate and manage their fireflies independently. Without transferring the color information, the receiving sketch would generate a new firefly with a randomly assigned color. By sending the RGB values along with each command, the two displays preserve each firefly's color as it moves between environments. Although the receiving sketch creates a new firefly object rather than transferring the original object itself, the matching color helps maintain the impression that the same firefly is traveling between the physical jar and the digital swarm.</p>
+
 
   <h3>3D Modeling Process</h3>
 
