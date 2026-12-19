@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Grab & Glow</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Quicksand:wght@500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #EEF4EC;
+      background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      margin: 0;
+      padding: 60px 40px 100px;
+      color: #355944;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 3em;
+      color: #3F6B4A;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-family: 'Quicksand', sans-serif;
+      color: #3F6B4A;
+      margin-top: 60px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      line-height: 1.9;
+      font-size: 1.08em;
+    }
+
+    a {
+      color: #3F6B4A;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 40px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .video-placeholder,
+    .image-placeholder {
+      background: rgba(255,255,255,0.5);
+      border: 2px dashed #9DB39C;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin: 25px 0;
+      color: #6F9478;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* .image-row {
+      display: flex;
+      gap: 20px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .image-row img,
+    .image-row video{
+      flex: 1;
+      min-width: 220px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    } */
+    
+    .image-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    
+    .image-row img,
+    .image-row video {
+      width: 500px;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .image-row2 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      margin: 20px 0;
+    }
+    
+    .image-row2 img {
+      width: 45%;
+      height: 250px;
+      object-fit: contain;
+    }
+
+    .center-image {
+      text-align: center;
+      margin: 25px 0;
+    }
+    
+    .center-image img {
+      max-width: 350px;
+    }
+
+    blockquote {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.3em;
+      color: #3F6B4A;
+      border-left: 4px solid #9B8FB5;
+      padding-left: 20px;
+      margin: 30px 0;
+    }
+
+    ul {
+      line-height: 2;
+    }
+
+    .repo-link {
+      background: rgba(255,255,255,0.5);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="content">
+
+  <a href="index.html" class = "back-link">← Back to Portfolio</a>
+
+  <h1>Grab & Glow</h1>
+
+  <p>
+    An interactive installation that connects a physical firefly jar with 
+    a digital firefly swarm. Using an HC-SR04 ultrasonic distance sensor and an
+    ESP32 TTGO T-Display, users can catch glowing fireflies one at a time and 
+    release them back into the digital environment. Processing handles the 
+    firefly animations, while serial communication synchronizes their movement 
+    between the jar and computer screen. The jar was designed to securely fit the 
+    components and the lid is silver and hinged to resemble a mason jar.
+  </p>
+
+  <h2>Video</h2>
+
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube.com/embed/7Q6mxw2_M1M?autoplay=1&mute=1&playsinline=1"
+      title="Grab & Glow Demo"
+      frameborder="0"
+      allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h2>Inspiration & Design Decisions</h2>
+
+  <p>
+    This project was inspired by a previous game I made for Creative Embedded Systems 
+    called Chasing Fireflies and the original firefly design was inspired by a Maybe Happy 
+    Ending music video. I wanted to build on the visual language of the game with an 
+    interactive 3D experience, so I created a physical jar a user could open and close to catch 
+    and release fireflies.
+  </p>
+
+  <p>
+    The enclosure was designed to resemble the jar in the game with a hinged lid that resembles a mason jar 
+    and to fit the components in place. While I originally wanted the light from the ESP32 to shine directly 
+    through the PLA, frosted acrylic ended up letting enough light through while still obscuring the fireflies from view.
+  </p>
+
+  <div class="center-image">
+    <img src ="grab-and-glow/grabandglowenclosure.png">
+  </div>
+
+  <p>
+    I tried different movement patterns for the firefly animations, but eventually settled on a subtle change in brightness 
+    as someone's hand gets closer or further away. When the hand is closer to the distance sensor, the firefly lights dim, and 
+    when it is further away the lights are brighter and then the fireflies emit sparkles. I liked this subtle change, but still wanted to 
+    incorporate a movement animation, so I  also added one that is triggered by a hand being in a certain range from the distance sensor 
+    after a minute timer runs out.
+  </p>
+
+  <h2>Technical Implementation</h2>
+  
+  <p>
+    I started by testing a simple distance sensor script to verify I was getting accurate readings. 
+    Then I used the ChatGPT Free Tier (GPT-5.6 Luna) to extend the firefly animations from the game 
+    on the computer screen and to create a base animation in arduino for the fireflies in the jar. 
+    The next step was printing the STL files and checking that the lid was at an appropriate distance from the distance sensor.
+    The lid was solid so the distance sensor couldn't get accurate readings unless the lid was propped open a bit, giving 
+    it enough distance from the sensor. I ended up reprinting the lid with a hollowed out center which fixed the problem.
+  </p>
+
+   <div class="image-row">
+    <img src ="grab-and-glow/lid-closed.jpg">
+
+    <img src="grab-and-glow/sensor-reading-before.jpg">
+
+    <img src="grab-and-glow/lid-propped.jpg">
+
+    <img src="grab-and-glow/sensor-reading-after.jpg">
+
+  </div>
+    
+  <p>
+    In the meantime, I added the entrance and exit animations for the computer and ESP32 and then 
+    tested the transitions by adding serial communication. The distance sensor was mocked by mouse 
+    movements up and down the computer screen and clicking to trigger a catch or release. 
+  </p>
+
+  <div class="center-image">
+    <img src ="grab-and-glow/mocking-sensor-data.gif">
+  </div>
+  
+  <p>
+    Finally, the distance sensor readings were incorporated into the scripts so the lid movement could trigger a catch 
+    or release instead.
+  </p>
+
+  <h3>Example Prompts</h3>
+
+  <p>
+    I used ChatGPT iteratively throughout development, providing specific
+    instructions and visual information to refine the appearance and behavior of
+    individual elements. Some examples include:
+  </p>
+  
+  <p><strong>Visual design:</strong></p>
+  
+  <blockquote>
+    
+  </blockquote>
+
+ <div class="image-row">
+    <img src ="nyc-rat-watch/latest-sightings-before.jpg">
+
+    <img src="nyc-rat-watch/latest-sightings-after.jpg">
+
+  </div>
+  
+  <p><strong>Exploring API Capabilities:</strong></p>
+  
+  <blockquote>
+    
+  </blockquote>
+  
+  <p><strong>Considering Whether to Cache Responses:</strong></p>
+  
+  <blockquote>
+
+  </blockquote>
+
+  <h3>Overview</h3>
+
+  <p>The ESP32 connects to Wi-Fi and retrieves rat sighting data from the NYC 311 Open Data API using HTTP GET requests. Each GET request asks the API for specific information by building a URL with query parameters that determine which records to retrieve and how to organize them.</p>
+
+  <p>
+The code makes three main types of GET requests:
+<strong>Citywide counts:</strong> Requests the total number of rat sightings over the last 24 hours, 7 days, and 30 days using COUNT(*).
+<strong>Borough comparison:</strong> Requests sightings from the last 7 days, groups them by borough, and sorts the results by count.
+<strong>Nearby sightings:</strong> Requests the five most recent rat sightings within a 0.3-mile radius of 116th Street Station.</p>
+
+  <p>When the API successfully responds, the ESP32 receives the data in JSON format and parses it into values the program can use.</p>
+
+  <p>The citywide overview displays total sightings across the three timeframes and compares the current seven-day count against historical data to determine a low, medium, or high activity level. The borough comparison displays the sighting counts by borough, while the nearby sightings screen displays individual reports with their dates, addresses, and boroughs.</p>
+
+  <p>Two physical buttons control navigation. The right button switches between screens, while the left button cycles through the available timeframes, boroughs, or individual sightings. A servo motor moves an external indicator to represent the selected data, such as citywide activity level, borough sighting count, or a report's position on a timeline.</p>
+
+  <p>The code also uses caching to store retrieved data in memory, avoiding unnecessary repeat API requests when navigating between screens. If a request fails, the program periodically retries unavailable data. The display uses custom typography with a built-in font fallback if custom fonts cannot be loaded.</p>
+  
+  <h3>Caching</h3>
+
+  <p>One of the challenges in implementing the NYC 311 API was making data 
+    retrieval reliable. Initially, the ESP32 made a new HTTP request every 
+    time the user pressed the left button to switch between the three timeframes: 
+    the last 24 hours, 7 days, and 30 days. During testing, I encountered frequent 
+    errors. Some requests returned a Service unavailable response instead of the expected 
+    JSON data, while others failed with HTTP client errors such as -1 and -11. These failures 
+    made the interface inconsistent, so I decided to reduce the number of API requests by 
+    implementing caching.</p>
+
+  <div class="image-row">
+    <img src ="nyc-rat-watch/cachedTotalsBefore.png">
+
+    <img src="nyc-rat-watch/cachedTotalsAfter.png">
+  </div>
+
+  <p>Instead of requesting data with every button press, the ESP32 now retrieves 
+    all three totals at startup and stores them locally in an array. Each position corresponds 
+    to one timeframe. The startup function loops through the three timeframes and retrieves each total:</p>
+
+    <div class="image-row">
+      <img src="nyc-rat-watch/fetch_sightings.png">
+    </div>
+      
+<p>I also modified fetchSightingsCount() to accept a timeframe as an argument, 
+  allowing the same function to retrieve each date range and store the result 
+  in the appropriate position in the array. Switching timeframes no 
+  longer requires an API request. Instead, the ESP32 retrieves the corresponding 
+  value from the cache:</p>
+
+  <div class="image-row">
+    <img src ="nyc-rat-watch/cycleTimeframes.png">
+
+    <img src="nyc-rat-watch/cycleCachedTimeframes.png">
+  </div>
+
+  <p>After implementing this change, I tested the device again. The startup log showed successful responses for all three timeframes.</p>
+
+  <p>All three requests completed successfully, and the values were 
+    stored correctly. I could then switch between timeframes without 
+    generating additional API requests. This made navigation much more 
+    consistent by separating data retrieval from display updates: the API 
+    provides the data at startup, while the ESP32 handles subsequent interactions 
+    locally. Although caching does not eliminate the possibility of the NYC API being 
+    unavailable, it prevents temporary API failures from repeatedly interrupting normal 
+    use once the data has been retrieved successfully.</p>
+
+  <h3>3D Modeling Process</h3>
+
+  <p>The servo horn and enclosure were both modeled in Onshape. 
+  I extended upon a servo horn and enclosure 
+  that were provided. I mostly used the spline tool to create the shape of the rat. 
+    For the enclosure, I extruded sections of the stand to get an overall box shape and then added 
+    details like the text and globe.</p>
+
+  <div class="image-row2">
+    <img src ="nyc-rat-watch/arrow.png">
+
+    <img src="nyc-rat-watch/rat-servo-horn.png">
+  </div>
+
+  <div class="image-row2">
+    <img src ="nyc-rat-watch/enclosure-original.png">
+
+    <img src="nyc-rat-watch/rat-watch-enclosure.png">
+  </div>
+  
+  <h2>Try It Yourself</h2>
+  
+  <p>
+    <a href="https://github.com/Victoria3452/grab-and-glow" target="_blank">
+      View the GitHub Repository
+    </a>
+  </p>
+  
