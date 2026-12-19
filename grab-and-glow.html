@@ -348,7 +348,7 @@
   <p>The firefly then moves beyond the right edge of the Processing window over a period of 1.8 seconds. Once the transition is complete, the main <code>draw()</code> loop removes it from the digital swarm and sends its color information to the ESP32. The message follows the format <code>CATCH,r,g,b</code>, where the three numbers represent the red, green, and blue values of the firefly:</p>
   
   <div class="center-image">
-    <img src="grab-and-glow/glow-code3.png">
+    <img src="grab-and-glow/glow-code-3.png">
   </div>
   
   <p>On the ESP32, the incoming serial message is interpreted as a command to create a new firefly using the received RGB values. The ESP32 then animates the firefly entering the small display, making it appear as though it has traveled from the computer screen into the jar.</p>
