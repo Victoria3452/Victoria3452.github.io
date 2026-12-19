@@ -325,7 +325,7 @@
     
   <h3>Overview</h3>
 
-  <p>Grab and Glow uses an ESP32 TTGO T-Display, an HC-SR04 ultrasonic distance sensor, and Processing to create an interactive experience that connects a physical firefly jar to a digital firefly swarm. The ESP32 controls the firefly animations displayed inside the jar, while Processing generates and animates the larger swarm on the computer screen. The two sketches communicate through serial communication over USB at 115200 baud, allowing fireflies to move between the two environments.</p> 
+  <p>Grab & Glow uses an ESP32 TTGO T-Display, an HC-SR04 ultrasonic distance sensor, and Processing to create an interactive experience that connects a physical firefly jar to a digital firefly swarm. The ESP32 controls the firefly animations displayed inside the jar, while Processing generates and animates the larger swarm on the computer screen. The two sketches communicate through serial communication over USB at 115200 baud, allowing fireflies to move between the two environments.</p> 
 
   <p>The ultrasonic sensor measures the distance between the user’s hand and the jar lid. In Catch mode, lifting the lid triggers one firefly to leave the digital swarm and appear on the ESP32 display. In Release mode, lifting the lid releases all captured fireflies from the jar back into the Processing environment. The sensor also controls the digital swarm's movement and lighting based on the user's proximity.</p>
 
@@ -337,7 +337,7 @@
   
   <h3>Synchronizing Fireflies Between Displays</h3>
   
-  <p>One of the challenges in implementing Grab and Glow was synchronizing fireflies between the ESP32 display inside the physical jar and the digital swarm in Processing. Since the two sketches run independently, they each manage their own firefly objects and animations. I wanted to create the illusion that a firefly could travel between the two environments while maintaining its visual identity.</p>
+  <p>One of the challenges in implementing Grab & Glow was synchronizing fireflies between the ESP32 display inside the physical jar and the digital swarm in Processing. Since the two sketches run independently, they each manage their own firefly objects and animations. I wanted to create the illusion that a firefly could travel between the two environments while maintaining its visual identity.</p>
   
   <p>To accomplish this, I used serial communication over USB to send commands and RGB color values between the two sketches. When a user catches a firefly, Processing selects one from the digital swarm and saves its color before starting its leaving animation. The <code>startOneLeaving()</code> function handles this process by storing the firefly's color in <code>pendingCatchColor</code>, changing its transition state to <code>LEAVING</code>, and setting <code>catchRequestPending</code> to true:</p>
   
