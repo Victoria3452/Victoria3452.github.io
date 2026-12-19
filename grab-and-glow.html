@@ -275,32 +275,58 @@
     instructions and visual information to refine the appearance and behavior of
     individual elements. Some examples include:
   </p>
+
+Sensor interaction:
+How can I make the distance sensor control the movement of the fireflies in Processing? I want their movement to change depending on how close someone's hand is to the sensor.
+
+Coordinating animations:
+When a firefly leaves the Processing sketch, I want that same firefly to appear on the ESP32 display. How can I make sure the color of the one that leaves is the color of the one that appears?
+
+Release behavior:
+In release mode, I want all of the fireflies on the ESP32 display to fly back into the Processing sketch. How can I coordinate the animations so they don't all disappear at once?
+
+Troubleshooting sensor responsiveness:
+How can I reduce the delay between the distance sensor detecting movement and the animation responding to it?
   
   <p><strong>Visual design:</strong></p>
   
   <blockquote>
-    
+    The general movement looks right but can we use my firefly design?
   </blockquote>
 
  <div class="image-row">
-    <img src ="nyc-rat-watch/latest-sightings-before.jpg">
+    <img src ="grab-and-glow/screenshot1.jpg">
 
-    <img src="nyc-rat-watch/latest-sightings-after.jpg">
+    <img src="grab-and-glow/screenshot2.jpg">
+
+    <img src="grab-and-glow/screenshot3.jpg">
 
   </div>
   
-  <p><strong>Exploring API Capabilities:</strong></p>
+  <p><strong>Sensor interaction:</strong></p>
   
   <blockquote>
+    How can I make the distance sensor control the movement of the fireflies in Processing? I want their movement to change depending on how close someone's hand is to the sensor.
+  </blockquote>
+  
+  <p><strong>Coordinating animations:</strong></p>
+  
+  <blockquote>
+    When a firefly leaves the Processing sketch, I want that same firefly to appear on the ESP32 display. How can I make sure the color of the one that leaves is the color of the one that appears?
+  </blockquote>
+
+  <p><strong>Release behavior:</strong></p>
+  
+  <blockquote>
+   In release mode, I want all of the fireflies on the ESP32 display to fly back into the Processing sketch. How can I coordinate the animations so they don't all disappear at once?
+  </blockquote>
+
+   <p><strong>Troubleshooting sensor responsiveness:</strong></p>
+
+  <blockquote>
+   How can I reduce the delay between the distance sensor detecting movement and the animation responding to it?
+  </blockquote>
     
-  </blockquote>
-  
-  <p><strong>Considering Whether to Cache Responses:</strong></p>
-  
-  <blockquote>
-
-  </blockquote>
-
   <h3>Overview</h3>
 
   <p>The ESP32 connects to Wi-Fi and retrieves rat sighting data from the NYC 311 Open Data API using HTTP GET requests. Each GET request asks the API for specific information by building a URL with query parameters that determine which records to retrieve and how to organize them.</p>
